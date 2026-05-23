@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! ✨</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Dancing+Script:wght@600;700&family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Confetti Canvas covering full viewport -->
+    <canvas id="confetti-canvas"></canvas>
+    <div id="balloon-container" class="balloon-container"></div>
+
+    <!-- Background music play/mute button (optional Web Audio toggle if needed, but sound plays on interaction) -->
+    <div class="ambient-glow"></div>
+
+    <main id="main-container">
+        <!-- STAGE 1: Gift Box Opening -->
+        <section id="gift-stage" class="stage active" aria-label="Gift Box Stage">
+            <div class="intro-text">
+                <h1 class="glow-text">A special surprise awaits you...</h1>
+                <p class="sub-text">Click the gift box to open</p>
+            </div>
+            
+            <div class="gift-container">
+                <!-- 3D CSS Gift Box -->
+                <button id="gift-box" aria-label="Open Gift Box">
+                    <div class="gift-lid"></div>
+                    <div class="gift-ribbon-vertical"></div>
+                    <div class="gift-ribbon-horizontal"></div>
+                    <div class="gift-body"></div>
+                    <div class="gift-sparkles"></div>
+                </button>
+            </div>
+        </section>
+
+        <!-- STAGE 2: Birthday Bash & Age Counter -->
+        <section id="wish-stage" class="stage" aria-label="Celebration and Age Counter Stage">
+            <div class="wish-card">
+                <h2 class="greeting-title">✨ Happy Birthday, Madam! ✨</h2>
+                
+                <p class="greeting-subtitle">Celebrating the wonderful person you are.</p>
+                
+                <!-- Live Ticking Age Counter -->
+                <div class="age-counter-container">
+                    <p class="counter-intro">Hey madam, you are currently</p>
+                    <div class="counter-grid">
+                        <div class="counter-box">
+                            <span id="years-count" class="counter-value">--</span>
+                            <span class="counter-label">Years</span>
+                        </div>
+                        <div class="counter-box">
+                            <span id="months-count" class="counter-value">--</span>
+                            <span class="counter-label">Months</span>
+                        </div>
+                        <div class="counter-box">
+                            <span id="days-count" class="counter-value">--</span>
+                            <span class="counter-label">Days</span>
+                        </div>
+                        <div class="counter-box">
+                            <span id="hours-count" class="counter-value">--</span>
+                            <span class="counter-label">Hours</span>
+                        </div>
+                        <div class="counter-box">
+                            <span id="minutes-count" class="counter-value">--</span>
+                            <span class="counter-label">Minutes</span>
+                        </div>
+                        <div class="counter-box">
+                            <span id="seconds-count" class="counter-value">--</span>
+                            <span class="counter-label">Seconds</span>
+                        </div>
+                    </div>
+                    <p class="counter-outro">old and beautifully thriving!</p>
+                </div>
+
+                <!-- Interactive Photo Carousel -->
+                <div class="carousel-container">
+                    <div class="carousel-track-wrapper">
+                        <div class="carousel-slide active">
+                            <img src="photo1.jpg" alt="Childhood Memory 1" />
+                            <div class="carousel-caption">Sweet Childhood Memories ✨</div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="photo2.jpg" alt="Childhood Memory 2" />
+                            <div class="carousel-caption">Growing Up... 🌸</div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="photo3.jpg" alt="Adult Memory 1" />
+                            <div class="carousel-caption">Beautiful Moments 💫</div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="photo4.jpg" alt="Adult Memory 2" />
+                            <div class="carousel-caption">Celebrating You Today 💖</div>
+                        </div>
+                    </div>
+                    <!-- Navigation Buttons -->
+                    <button class="carousel-btn prev-btn" id="carousel-prev" aria-label="Previous Photo">&#10094;</button>
+                    <button class="carousel-btn next-btn" id="carousel-next" aria-label="Next Photo">&#10095;</button>
+                    
+                    <!-- Dots -->
+                    <div class="carousel-dots" id="carousel-dots">
+                        <span class="dot active" data-slide="0"></span>
+                        <span class="dot" data-slide="1"></span>
+                        <span class="dot" data-slide="2"></span>
+                        <span class="dot" data-slide="3"></span>
+                    </div>
+                </div>
+
+                <!-- Scroll Prompt Indicator -->
+                <div id="scroll-prompt" class="fade-in-delayed">
+                    <p>Scroll down to read a special message</p>
+                    <div class="arrow-down"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STAGE 3: Vintage Letter Scroll -->
+        <section id="scroll-stage" class="stage" aria-label="Letter Scroll Stage">
+            <div class="scroll-wrapper">
+                <div id="parchment-scroll" class="scroll-closed" tabindex="0" role="button" aria-label="Click to open letter">
+                    <!-- Ribbon that ties the scroll -->
+                    <div class="scroll-ribbon">
+                        <div class="ribbon-bow"></div>
+                        <div class="ribbon-tail-l"></div>
+                        <div class="ribbon-tail-r"></div>
+                        <div class="wax-seal" id="scroll-seal"></div>
+                    </div>
+                    
+                    <!-- Top and Bottom wooden scroll rolls (handles) -->
+                    <div class="scroll-roller scroll-top-roller"></div>
+                    
+                    <!-- Paper contents -->
+                    <div class="scroll-body">
+                        <div class="scroll-content" id="scroll-message">
+                             <h3>Dear Madam,</h3>
+                             <p class="handwritten-paragraph">
+                                 Happy Birthday to the most wonderful person in my life! On this special day, I wish for you to get every single best thing in life—success, happiness, good health, wealth... and of course, me. 😉
+                             </p>
+                             <p class="handwritten-paragraph">
+                                 Thank you for simply being in my life and bringing so much warmth, laughter, and light into my world. Every day with you feels like a gift, and I am so incredibly lucky to have you.
+                             </p>
+                             <p class="handwritten-paragraph">
+                                 Here's to celebrating you today and making beautiful memories. I promise you that many more of your birthdays are going to rock with me by your side. Enjoy your special day to the absolute fullest!
+                             </p>
+                             <p class="handwritten-signature">Best wishes from,</p>
+                             <p class="handwritten-signature-name">Yours, Anirudh ❤️</p>
+                            
+                        </div>
+                    </div>
+                    
+                    <div class="scroll-roller scroll-bottom-roller"></div>
+                </div>
+            </div>
+            
+            <!-- MCQ Card - Separate and below the scroll -->
+            <div class="mcq-card-container" id="mcq-card-container">
+                <div class="mcq-card">
+                    <h3 class="mcq-card-title">Guess your gift for this year? 😉</h3>
+                    <div class="mcq-options">
+                        <button class="mcq-option" data-option="Kurta">1) Kurta</button>
+                        <button class="mcq-option" data-option="Bangles">2) Bangles</button>
+                        <button class="mcq-option" data-option="Makeup">3) Makeup</button>
+                    </div>
+                    <div class="mcq-feedback" id="mcq-feedback"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
